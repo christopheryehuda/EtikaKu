@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
-  ArrowLeft, ArrowRight, Check, Clock3, XCircle, CheckCircle2
+   ArrowLeft, ArrowRight, Check, Clock3, XCircle,
+   CheckCircle2, BookOpen
 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import EtikaNavbar from '../../components/layout/EtikaNavbar';
