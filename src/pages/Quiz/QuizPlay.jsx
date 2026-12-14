@@ -184,16 +184,10 @@ function QuizPlay() {
       return;
     }
 
-    navigate(`/quiz/hasil/${data.attempt_id}`, {
-      replace: true,
-      state: {
-        quizTitle: quiz?.title || 'Kuis EtikaKu',
-        score: data.score,
-        correctCount: data.correct_count,
-        totalQuestions: data.total_questions,
-        submittedByTimeout: isTimeout
-      }
-    });
+    // Halaman hasil mengambil data langsung dari Supabase berdasarkan attempt_id.
+    // Gunakan navigasi browser biasa agar React Router tidak mencoba menyimpan
+    // objek event non-serializable ke history.state.
+    window.location.assign(`/quiz/hasil/${data.attempt_id}`);
   }
 
   useEffect(() => {
@@ -339,7 +333,7 @@ function QuizPlay() {
                   {checking ? 'Memeriksa...' : 'Periksa Jawaban'}<ArrowRight size={16} />
                 </button>
               ) : isLastQuestion ? (
-                <button className="quiz-next-button" disabled={!allChecked || submitting} onClick={submitQuiz}>
+                <button className="quiz-next-button" disabled={!allChecked || submitting} onClick={() => submitQuiz(false)}>
                   {submitting ? 'Menyimpan hasil...' : 'Lihat Hasil Kuis'}<ArrowRight size={16} />
                 </button>
               ) : (
